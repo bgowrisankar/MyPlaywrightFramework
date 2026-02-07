@@ -1,0 +1,52 @@
+{
+  "name": "playwright_automation",
+  "version": "1.0.0",
+  "description": "End-to-End Playwright BDD Automation Testing Framework",
+  "author": "",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project='Mobile Chrome'",
+    "test:debug": "playwright test --debug",
+    "test:headed": "HEADLESS=false playwright test",
+    "test:report": "playwright show-report",
+    "test:single": "playwright test --grep",
+    "test:file": "playwright test tests/",
+    "test:ui": "playwright test --ui",
+    "test:tag": "npx cucumber-js --tags",
+    "cucumber:dev": "npx cucumber-js --profile dev",
+    "cucumber:uat": "npx cucumber-js --profile uat1",
+    "cucumber:pvt": "npx cucumber-js --profile pvt",
+    "cucumber:all": "npx cucumber-js",
+    "cucumber:smoke": "npx cucumber-js --tags '@smoke'",
+    "cucumber:regression": "npx cucumber-js --tags '@regression'",
+    "clean": "rm -rf test-results playwright-report dist cucumber-report* reports/screenshots",
+    "lint": "tsc --noEmit",
+    "format": "prettier --write .",
+    "ci": "npm run lint && npm run test",
+    "report:open": "open playwright-report/index.html"
+  },
+  "keywords": [
+    "playwright",
+    "bdd",
+    "cucumber",
+    "automation",
+    "testing",
+    "e2e"
+  ],
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^25.2.0",
+    "allure-playwright": "^3.4.5",
+    "cucumber": "^6.0.7",
+    "dotenv": "^17.2.3",
+    "html-reporter": "^11.8.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

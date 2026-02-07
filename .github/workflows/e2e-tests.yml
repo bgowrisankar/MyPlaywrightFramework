@@ -1,0 +1,67 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Install Playwright browsers
+      run: npx playwright install --with-deps
+    
+    - name: Run linter
+      run: npm run lint
+    
+    - name: Run Playwright tests
+      run: npm test
+      env:
+        ENVIRONMENT: dev
+        HEADLESS: true
+        CI: true
+    
+    - name: Run Cucumber tests
+      run: npm run cucumber:dev
+      continue-on-error: true
+      env:
+        ENVIRONMENT: dev
+        HEADLESS: true
+        CI: true
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results-${{ matrix.node-version }}
+        path: |
+          test-results/
+          playwright-report/
+          cucumber-report.html
+        retention-days: 30
+    
+    - name: Upload screenshots
+      uses: actions/upload-artifact@v3
+      if: failure()
+      with:
+        name: screenshots-${{ matrix.node-version }}
+        path: reports/screenshots/
+        retention-days: 7
